@@ -1,0 +1,49 @@
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  cpf       String   @unique
+  phone     String?
+  birthDate String?
+  gender    String?
+
+  // Endereço
+  residence      String?
+  neighborhood   String?
+  address        String?
+  number_address String?
+  city           String?
+  cep            String?
+  region_code    String?
+
+  // Acesso
+  status              Boolean @default(true)
+  tutorialFirstAccess Boolean @default(true)
+
+  // Registro e edição
+  registeredById String?
+  registeredBy   User? @relation("RegisteredUsers", fields: [registeredById], references: [id])
+
+  editedById String?
+  editedBy   User? @relation("EditedUsers", fields: [editedById], references: [id])
+
+  // Termos
+  termsUsePlatform   Boolean?
+  termsUseLGPD       Boolean?
+  termsUsePark       Boolean?
+  termsReceiptNews   Boolean?
+  termsPrivacyPolicy Boolean?
+
+  createdAt DateTime @default(now())
+
+  // Relacionamentos
+  products   Product[]      // aqui ajustado para singular Product
+  categories Category[]     // idem, singular
+
+  // Role opcional
+  roleId String?
+  role   Role? @relation(fields: [roleId], references: [id])
+
+  @@map("users")
+}

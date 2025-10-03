@@ -1,0 +1,18 @@
+
+model Role {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+
+  // Permissões
+  canCreate Boolean @default(false)
+  canRead   Boolean @default(false)
+  canUpdate Boolean @default(false)
+  canDelete Boolean @default(false)
+  canAdmin  Boolean @default(false)
+  
+
+  users User[]
+
+  @@map("roles")
+}

@@ -1,0 +1,105 @@
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Product {
+  id           String    @id @default(uuid())
+  idUserOwner  String
+  name         String
+  label        String?
+  description  String?      // descrição geral do produto
+  totalPrice        Float        // preço total, pode ser calculado a partir dos items
+  imageProduct String?
+
+  //typeExpiration String?
+  //expirationDate String?
+  //dateRegistered String
+  positionOrder  Int?
+  available      Boolean @default(true)
+  createdAt      DateTime @default(now())
+
+  // Itens individuais para produtos digitais/modulares
+  items Json?  // ex: [{"name":"Item 1","price":10},{"name":"Item 2","price":15}]
+
+  userOwner User? @relation(fields: [idUserOwner], references: [id])
+  @@map("products")
+}
+
+
+
+model Role {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+
+  // Permissões
+  canCreate Boolean @default(false)
+  canRead   Boolean @default(false)
+  canUpdate Boolean @default(false)
+  canDelete Boolean @default(false)
+  canAdmin  Boolean @default(false)
+  
+
+  users User[]
+
+  @@map("roles")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  cpf       String   @unique
+  phone     String?
+  birthDate String?
+  gender    String?
+
+  // Endereço
+  residence      String?
+  neighborhood   String?
+  address        String?
+  number_address String?
+  city           String?
+  cep            String?
+  region_code    String?
+
+  // Acesso
+  status              Boolean @default(true)
+  tutorialFirstAccess Boolean @default(true)
+
+  // Registro e edição
+  registeredById String?
+  registeredBy   User? @relation("RegisteredUsers", fields: [registeredById], references: [id])
+
+  editedById String?
+  editedBy   User? @relation("EditedUsers", fields: [editedById], references: [id])
+
+  // Termos
+  termsUsePlatform   Boolean?
+  termsUseLGPD       Boolean?
+  termsUsePark       Boolean?
+  termsReceiptNews   Boolean?
+  termsPrivacyPolicy Boolean?
+
+  createdAt DateTime @default(now())
+
+  // Relacionamentos
+  products   Product[]      // aqui ajustado para singular Product
+  categories Category[]     // idem, singular
+
+  // Role opcional
+  roleId String?
+  role   Role? @relation(fields: [roleId], references: [id])
+
+  @@map("users")
+}
+

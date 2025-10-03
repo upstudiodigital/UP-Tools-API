@@ -1,0 +1,22 @@
+model Product {
+  id           String    @id @default(uuid())
+  idUserOwner  String
+  name         String
+  label        String?
+  description  String?      // descrição geral do produto
+  totalPrice        Float        // preço total, pode ser calculado a partir dos items
+  imageProduct String?
+
+  //typeExpiration String?
+  //expirationDate String?
+  //dateRegistered String
+  positionOrder  Int?
+  available      Boolean @default(true)
+  createdAt      DateTime @default(now())
+
+  // Itens individuais para produtos digitais/modulares
+  items Json?  // ex: [{"name":"Item 1","price":10},{"name":"Item 2","price":15}]
+
+  userOwner User? @relation(fields: [idUserOwner], references: [id])
+  @@map("products")
+}

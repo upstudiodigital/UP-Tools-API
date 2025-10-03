@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    // Pastas de entrada e saída
+    "rootDir": "src",
+    "outDir": "dist",
+
+    // Módulo e target para Node + Express
+    "module": "CommonJS",
+    "target": "ES2020",
+
+    // Interop e imports
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+
+    // Tipos
+    "types": ["node"],
+
+    // Mapeamento de paths para alias
+    "baseUrl": "src",
+    "paths": {
+      "@/*": ["*"]
+    },
+
+    // Mapas de fontes
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Checagens mais rígidas
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Outros
+    "skipLibCheck": true,
+    "isolatedModules": true
+  },
+  "include": ["src"]
+}
