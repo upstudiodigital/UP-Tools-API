@@ -1,0 +1,17 @@
+/*
+model Budget {
+  id          String    @id @default(uuid())
+  userId      String?   // opcional, só se estiver logado
+  user        Users?    @relation(fields: [userId], references: [id])
+  createdAt   DateTime  @default(now())
+  totalPrice  Float
+
+  items       Json      // todos os produtos selecionados, quantidade, preço, etc
+
+  status      String    @default("pending") // pending, sent, approved, rejected
+  clientName  String?   
+  clientEmail String?  
+
+  @@map("budgets")
+}
+*/

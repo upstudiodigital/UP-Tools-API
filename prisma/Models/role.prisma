@@ -1,3 +1,4 @@
+/*
 
 model Role {
   id          String   @id @default(uuid())
@@ -12,7 +13,8 @@ model Role {
   canAdmin  Boolean @default(false)
   
 
-  users User[]
+  users Users[]
 
   @@map("roles")
 }
+*/

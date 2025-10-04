@@ -1,4 +1,5 @@
-model User {
+/*
+model Users {
   id        String   @id @default(uuid())
   name      String
   email     String   @unique
@@ -23,10 +24,10 @@ model User {
 
   // Registro e edição
   registeredById String?
-  registeredBy   User? @relation("RegisteredUsers", fields: [registeredById], references: [id])
+  registeredBy   Users? @relation("RegisteredUsers", fields: [registeredById], references: [id])
 
   editedById String?
-  editedBy   User? @relation("EditedUsers", fields: [editedById], references: [id])
+  editedBy   Users? @relation("EditedUsers", fields: [editedById], references: [id])
 
   // Termos
   termsUsePlatform   Boolean?
@@ -36,14 +37,13 @@ model User {
   termsPrivacyPolicy Boolean?
 
   createdAt DateTime @default(now())
-
   // Relacionamentos
   products   Product[]      // aqui ajustado para singular Product
-  categories Category[]     // idem, singular
-
+ 
   // Role opcional
   roleId String?
   role   Role? @relation(fields: [roleId], references: [id])
 
   @@map("users")
 }
+*/

@@ -23,12 +23,15 @@
   "description": "",
   "dependencies": {
     "@prisma/client": "^6.16.3",
+    "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
+    "dayjs": "^1.11.18",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "express-async-errors": "^3.1.1",
     "express-fileupload": "^1.5.2",
     "jsonwebtoken": "^9.0.2",
+    "pdf-lib": "^1.17.1",
     "prisma": "^6.16.3",
     "yarn": "^1.22.22"
   },

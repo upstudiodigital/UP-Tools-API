@@ -9,14 +9,34 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model Budgets {
+  id          String    @id @default(uuid())
+  userId      String?   // opcional, só se estiver logado
+  user        Users?    @relation(fields: [userId], references: [id])
+  client_name  String?   
+  client_email String?  
+  client_phone String?
+  client_project_name String?
+  client_time_project DateTime? // prazo que o cliente quer que o projeto fique pronto
+  client_observations String? // prazo que o cliente quer que o projeto fique pronto
 
-model Product {
+  totalPrice  Float
+
+  items       Json      // todos os produtos selecionados, quantidade, preço, etc
+
+  status      String    @default("pending") // pending, sent, approved, rejected
+  createdAt   DateTime  @default(now())
+
+  @@map("budgets")
+}
+
+model Products {
   id           String    @id @default(uuid())
   idUserOwner  String
   name         String
   label        String?
   description  String?      // descrição geral do produto
-  totalPrice        Float        // preço total, pode ser calculado a partir dos items
+  totalPrice   Float        // preço total, pode ser calculado a partir dos items
   imageProduct String?
 
   //typeExpiration String?
@@ -29,7 +49,7 @@ model Product {
   // Itens individuais para produtos digitais/modulares
   items Json?  // ex: [{"name":"Item 1","price":10},{"name":"Item 2","price":15}]
 
-  userOwner User? @relation(fields: [idUserOwner], references: [id])
+  userOwner Users? @relation(fields: [idUserOwner], references: [id])
   @@map("products")
 }
 
@@ -48,12 +68,12 @@ model Role {
   canAdmin  Boolean @default(false)
   
 
-  users User[]
+  users Users[]
 
   @@map("roles")
 }
 
-model User {
+model Users {
   id        String   @id @default(uuid())
   name      String
   email     String   @unique
@@ -78,10 +98,10 @@ model User {
 
   // Registro e edição
   registeredById String?
-  registeredBy   User? @relation("RegisteredUsers", fields: [registeredById], references: [id])
+  registeredBy   Users? @relation("RegisteredUsers", fields: [registeredById], references: [id])
 
   editedById String?
-  editedBy   User? @relation("EditedUsers", fields: [editedById], references: [id])
+  editedBy   Users? @relation("EditedUsers", fields: [editedById], references: [id])
 
   // Termos
   termsUsePlatform   Boolean?
@@ -91,15 +111,19 @@ model User {
   termsPrivacyPolicy Boolean?
 
   createdAt DateTime @default(now())
-
   // Relacionamentos
-  products   Product[]      // aqui ajustado para singular Product
-  categories Category[]     // idem, singular
 
   // Role opcional
   roleId String?
   role   Role? @relation(fields: [roleId], references: [id])
 
   @@map("users")
+
+  registeredUsers Users[] @relation("RegisteredUsers")
+  editedUsers     Users[] @relation("EditedUsers")
+ 
+  budgets Budgets[]
+  products   Products[]      // aqui ajustado para singular Product
+ 
 }
 
